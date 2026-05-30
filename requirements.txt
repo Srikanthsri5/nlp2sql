@@ -1,0 +1,24 @@
+# --- Core backend ---
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.6
+pydantic>=2.9.2
+pydantic-settings>=2.5.2
+python-dotenv>=1.0.1
+
+# --- DB layer ---
+SQLAlchemy>=2.0.35
+# psycopg2-binary>=2.9.9   # uncomment for PostgreSQL
+
+# --- Vector search ---
+faiss-cpu>=1.8.0
+numpy>=1.26.4
+
+# --- Embeddings (optional — system auto-falls back to TF-IDF if unavailable) ---
+# sentence-transformers>=3.0.1
+
+# --- LLM (Gemini — system works in offline template mode without a key) ---
+google-genai>=1.0.0
+
+# --- Tests ---
+pytest>=8.3.3
+httpx>=0.27.2

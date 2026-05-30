@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.env
+data/enterprise.db
+data/schema.index
+.venv/
+.pytest_cache/
+*.egg-info/
+tasks.md
+project_explanation.md
+Dockerfile
+docker-compose.yml
+ARCHITECTURE.md
+architecture_diagram.svg

@@ -1,0 +1,71 @@
+{
+  "info": {
+    "name": "Enterprise AI Data Assistant (NLP-to-SQL)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "REST collection for the NLP-to-SQL platform. Set {{base_url}} (default http://localhost:8000)."
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8000" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{base_url}}/api/v1/health", "host": ["{{base_url}}"], "path": ["api", "v1", "health"] }
+      }
+    },
+    {
+      "name": "Query - Unpaid invoices > 5 lakhs (last quarter)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"question\": \"Show unpaid invoices above 5 lakhs from last quarter\",\n  \"explain\": true\n}" },
+        "url": { "raw": "{{base_url}}/api/v1/query", "host": ["{{base_url}}"], "path": ["api", "v1", "query"] }
+      }
+    },
+    {
+      "name": "Query - Top 10 vendors by payment delays",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"question\": \"Top 10 vendors by payment delays\"\n}" },
+        "url": { "raw": "{{base_url}}/api/v1/query", "host": ["{{base_url}}"], "path": ["api", "v1", "query"] }
+      }
+    },
+    {
+      "name": "Query - Customers highest outstanding (this month)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"question\": \"Customers with highest outstanding balance this month\"\n}" },
+        "url": { "raw": "{{base_url}}/api/v1/query", "host": ["{{base_url}}"], "path": ["api", "v1", "query"] }
+      }
+    },
+    {
+      "name": "Query - Multi-turn follow-up",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"question\": \"only the ones above 10 lakhs\",\n  \"history\": [\n    { \"role\": \"user\", \"content\": \"Show unpaid invoices from last quarter\" },\n    { \"role\": \"assistant\", \"content\": \"Returned 40 unpaid invoices from last quarter.\" }\n  ]\n}" },
+        "url": { "raw": "{{base_url}}/api/v1/query", "host": ["{{base_url}}"], "path": ["api", "v1", "query"] }
+      }
+    },
+    {
+      "name": "Retrieve - inspect schema retrieval",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"question\": \"unpaid invoices above 5 lakhs\",\n  \"top_k\": 6\n}" },
+        "url": { "raw": "{{base_url}}/api/v1/retrieve", "host": ["{{base_url}}"], "path": ["api", "v1", "retrieve"] }
+      }
+    },
+    {
+      "name": "Schema - table metadata",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{base_url}}/api/v1/schema/invoices", "host": ["{{base_url}}"], "path": ["api", "v1", "schema", "invoices"] }
+      }
+    }
+  ]
+}
